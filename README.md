@@ -30,6 +30,7 @@ Weather Pro is a single-page weather application designed as a portfolio / final
 - 🎤 **Voice search** via the Web Speech API (graceful fallback notification if unsupported)
 - 📍 **"Use my location"** — one-tap geolocation lookup using the browser's Geolocation API
 - ⭐ **Favorites** and 🕒 **recent searches**, both one click to revisit
+- **Share current weather** using your device's share sheet, with a clipboard fallback
 - In-app **API key panel** — paste a free OpenWeatherMap key to switch from demo to live data instantly, remove it any time to fall back to demo mode
 
 ### 🎨 Animated Sky System

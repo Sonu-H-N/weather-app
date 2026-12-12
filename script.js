@@ -220,6 +220,7 @@ async function updateWeather(cityOrCoords) {
 }
 
 function renderWeather(data) {
+  document.getElementById("shareWeather").disabled = false;
   document.getElementById("cityName").textContent = data.city;
   document.getElementById("heroDate").textContent =
     new Date().toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
@@ -549,6 +550,36 @@ function toggleTheme() {
   localStorage.setItem("manualTheme", isNight ? "night" : "day");
 }
 
+// ─── SHARE WEATHER ─────────────────────────────────────────
+async function shareWeather() {
+  if (!lastCityData) return;
+
+  const data = lastCityData;
+  const demoLabel = data.isDemo ? " (demo data)" : "";
+  const text = `Current weather in ${data.city}: ${toDisplayTemp(data.tempC)}°${unitSymbol()}, ${data.description}${demoLabel}.`;
+
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: `Weather in ${data.city}`, text, url: window.location.href });
+      return;
+    } catch (error) {
+      if (error.name === "AbortError") return;
+    }
+  }
+
+  if (!navigator.clipboard?.writeText) {
+    showNotification("Sharing isn't supported in this browser");
+    return;
+  }
+
+  try {
+    await navigator.clipboard.writeText(`${text} ${window.location.href}`);
+    showNotification("Weather summary copied to clipboard");
+  } catch (_) {
+    showNotification("Could not copy weather summary");
+  }
+}
+
 // ─── UNIT TOGGLE ───────────────────────────────────────────
 function toggleUnit() {
   unit = unit === "metric" ? "imperial" : "metric";
@@ -603,6 +634,7 @@ window.addEventListener("load", () => {
 
   document.getElementById("themeToggle").addEventListener("click", toggleTheme);
   document.getElementById("unitToggle").addEventListener("click", toggleUnit);
+  document.getElementById("shareWeather").addEventListener("click", shareWeather);
 
   document.getElementById("apiSettingsToggle").addEventListener("click", () => {
     const panel = document.getElementById("apiSettingsPanel");
