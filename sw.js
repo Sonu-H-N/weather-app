@@ -3,7 +3,7 @@
    Cache-first offline support for the app shell
    ========================================================== */
 
-const CACHE_NAME = "weather-app-v2";
+const CACHE_NAME = "weather-app-v3";
 
 const urlsToCache = [
   "./",

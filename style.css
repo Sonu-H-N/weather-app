@@ -368,6 +368,50 @@ body.night .app{
   margin:0 6px;
 }
 
+/* ============== DAILY PLANNER ============== */
+
+.day-plan{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:13px;
+  margin-bottom:16px;
+  background:rgba(255,255,255,0.10);
+  border:1px solid rgba(255,255,255,0.10);
+  border-radius:var(--radius-md);
+}
+
+.day-plan-icon{
+  width:40px;
+  height:40px;
+  flex-shrink:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:var(--radius-sm);
+  background:rgba(255,255,255,0.10);
+  font-size:22px;
+}
+
+.day-plan-copy h3{
+  font-size:13px;
+  font-weight:600;
+  margin:2px 0 3px;
+}
+
+.day-plan-copy p{
+  font-size:11px;
+  line-height:1.45;
+  color:var(--ink-dim);
+}
+
+.day-plan-copy .day-plan-label{
+  color:var(--ink-faint);
+  font-size:9px;
+  letter-spacing:0.07em;
+  text-transform:uppercase;
+}
+
 /* ============== METRIC TILES ============== */
 
 .metrics-grid{

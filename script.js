@@ -189,6 +189,65 @@ function unitSymbol() {
   return unit === "imperial" ? "F" : "C";
 }
 
+function getDayPlan(data) {
+  const condition = data.description.toLowerCase();
+
+  if (condition.includes("thunder")) {
+    return {
+      icon: "⛈️",
+      title: "Keep outdoor plans flexible",
+      message: "Head indoors if you hear thunder and wait for the storm to pass."
+    };
+  }
+  if (condition.includes("rain") || condition.includes("drizzle")) {
+    return {
+      icon: "☔",
+      title: "Pack an umbrella",
+      message: "Bring a waterproof layer to stay comfortable in the rain."
+    };
+  }
+  if (condition.includes("snow")) {
+    return {
+      icon: "❄️",
+      title: "Dress for wintry weather",
+      message: "Wear warm layers and shoes with good grip."
+    };
+  }
+  if (data.windSpeed >= 10) {
+    return {
+      icon: "💨",
+      title: "Choose a sheltered route",
+      message: "Strong winds can make exposed walks uncomfortable."
+    };
+  }
+  if (data.tempC <= 5) {
+    return {
+      icon: "🧣",
+      title: "Bundle up",
+      message: "A warm coat will help keep you comfortable in the cold."
+    };
+  }
+  if (data.tempC <= 15) {
+    return {
+      icon: "🧥",
+      title: "Bring an extra layer",
+      message: "A light jacket will help as temperatures dip."
+    };
+  }
+  if (data.tempC >= 30) {
+    return {
+      icon: "🧴",
+      title: "Take it easy in the heat",
+      message: "Drink water and look for shade during outdoor plans."
+    };
+  }
+  return {
+    icon: "🌤️",
+    title: "Good conditions outdoors",
+    message: "The weather looks comfortable for a walk or outdoor plans."
+  };
+}
+
 // ─── CORE: updateWeather ───────────────────────────────────
 async function updateWeather(cityOrCoords) {
   const isCoords = typeof cityOrCoords === "object" && cityOrCoords !== null;
@@ -221,6 +280,10 @@ async function updateWeather(cityOrCoords) {
 
 function renderWeather(data) {
   document.getElementById("shareWeather").disabled = false;
+  const dayPlan = getDayPlan(data);
+  document.getElementById("dayPlanIcon").textContent = dayPlan.icon;
+  document.getElementById("dayPlanTitle").textContent = dayPlan.title;
+  document.getElementById("dayPlanMessage").textContent = dayPlan.message;
   document.getElementById("cityName").textContent = data.city;
   document.getElementById("heroDate").textContent =
     new Date().toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });

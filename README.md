@@ -46,6 +46,7 @@ Weather Pro is a single-page weather application designed as a portfolio / final
 
 ### 🎛️ Interface
 - Instrument-panel layout: hero temperature readout, metric tiles, sun/AQI info cards, hourly strip, forecast strip, and chart, all in a clear visual hierarchy
+- Context-aware daily tips for rain, storms, snow, wind, and temperature
 - Live clock in the header
 - Manual dark/light theme toggle, persisted across sessions
 - Toast notifications for every action
