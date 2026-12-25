@@ -16,6 +16,7 @@ Weather Pro is a no-build weather app built with vanilla HTML, CSS, and JavaScri
 - **Flexible units:** switch between Celsius and Fahrenheit.
 - **Find places:** search by city, use voice search where supported, or request weather for your current location.
 - **Favorites and history:** save places, revisit recent searches, and share current conditions.
+- **Quick refresh:** refresh the current city or location and see when it was last updated.
 - **Animated sky:** day/night scenes, stars, clouds, rain, lightning, and occasional rainbows; includes a manual day/night override.
 - **Personalization:** dark/light theme, contextual weather tips, and responsive layouts.
 - **Demo or live data:** demo mode works without setup; configure an OpenWeatherMap key in the app to enable live conditions, forecasts, and air-quality data.

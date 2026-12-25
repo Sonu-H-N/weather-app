@@ -9,6 +9,8 @@ const OWM_BASE = "https://api.openweathermap.org/data/2.5";
 let unit = localStorage.getItem("unit") || "metric"; // metric = °C, imperial = °F
 let lastCityData = null; // cached result, reused for unit toggling
 let tempChartInstance = null;
+let refreshTarget = null;
+let lastUpdatedAt = null;
 
 function getApiKey() {
   return localStorage.getItem("owm_api_key") || "";
@@ -258,6 +260,7 @@ async function updateWeather(cityOrCoords) {
       return;
     }
   }
+  refreshTarget = isCoords ? { lat: cityOrCoords.lat, lon: cityOrCoords.lon } : cityOrCoords;
 
   showLoader();
 
@@ -267,6 +270,7 @@ async function updateWeather(cityOrCoords) {
       : await fetchRealWeather(cityOrCoords);
 
     lastCityData = data;
+    lastUpdatedAt = new Date();
     renderWeather(data);
     applySkyEffects(data);
     renderChart(data);
@@ -280,13 +284,15 @@ async function updateWeather(cityOrCoords) {
 
 function renderWeather(data) {
   document.getElementById("shareWeather").disabled = false;
+  document.getElementById("refreshWeather").disabled = false;
   const dayPlan = getDayPlan(data);
   document.getElementById("dayPlanIcon").textContent = dayPlan.icon;
   document.getElementById("dayPlanTitle").textContent = dayPlan.title;
   document.getElementById("dayPlanMessage").textContent = dayPlan.message;
   document.getElementById("cityName").textContent = data.city;
   document.getElementById("heroDate").textContent =
-    new Date().toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
+    new Date().toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" }) +
+    (lastUpdatedAt ? " · Updated " + lastUpdatedAt.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }) : "");
   document.getElementById("weatherIcon").textContent = data.emoji;
   document.getElementById("temperature").textContent = `${toDisplayTemp(data.tempC)}°`;
   document.getElementById("description").textContent =
@@ -496,10 +502,22 @@ function useMyLocation() {
 // ─── LOADER ────────────────────────────────────────────────
 function showLoader() {
   document.getElementById("loader").style.display = "block";
+  const refreshButton = document.getElementById("refreshWeather");
+  if (refreshButton) refreshButton.disabled = true;
 }
 
 function hideLoader() {
   document.getElementById("loader").style.display = "none";
+  const refreshButton = document.getElementById("refreshWeather");
+  if (refreshButton) refreshButton.disabled = !lastCityData;
+}
+
+function refreshWeather() {
+  if (!refreshTarget) {
+    showNotification("Search for a city or use your location first");
+    return;
+  }
+  updateWeather(refreshTarget);
 }
 
 // ─── NOTIFICATIONS ─────────────────────────────────────────
@@ -698,6 +716,7 @@ window.addEventListener("load", () => {
   document.getElementById("themeToggle").addEventListener("click", toggleTheme);
   document.getElementById("unitToggle").addEventListener("click", toggleUnit);
   document.getElementById("shareWeather").addEventListener("click", shareWeather);
+  document.getElementById("refreshWeather").addEventListener("click", refreshWeather);
 
   document.getElementById("apiSettingsToggle").addEventListener("click", () => {
     const panel = document.getElementById("apiSettingsPanel");
