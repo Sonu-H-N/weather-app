@@ -579,12 +579,33 @@ function renderFavorites() {
   container.innerHTML = favs.length ? "" : '<span class="empty-hint">None yet</span>';
 
   favs.forEach(city => {
-    const div = document.createElement("div");
-    div.className = "fav-item";
-    div.innerText = city;
-    div.onclick = () => updateWeather(city);
-    container.appendChild(div);
+    const chip = document.createElement("div");
+    chip.className = "favorite-chip";
+
+    const cityButton = document.createElement("button");
+    cityButton.type = "button";
+    cityButton.className = "fav-item";
+    cityButton.textContent = city;
+    cityButton.onclick = () => updateWeather(city);
+
+    const removeButton = document.createElement("button");
+    removeButton.type = "button";
+    removeButton.className = "remove-favorite";
+    removeButton.textContent = "×";
+    removeButton.setAttribute("aria-label", `Remove ${city} from favorites`);
+    removeButton.title = `Remove ${city}`;
+    removeButton.onclick = () => removeFavorite(city);
+
+    chip.append(cityButton, removeButton);
+    container.appendChild(chip);
   });
+}
+
+function removeFavorite(city) {
+  const favs = JSON.parse(localStorage.getItem("favorites")) || [];
+  localStorage.setItem("favorites", JSON.stringify(favs.filter(favorite => favorite !== city)));
+  renderFavorites();
+  showNotification(city + " removed from favorites");
 }
 
 function clearFavorites() {

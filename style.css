@@ -265,6 +265,15 @@ body.night .app{
   min-height:24px;
 }
 
+.favorite-chip{
+  display:flex;
+  align-items:stretch;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:8px;
+  background:rgba(255,255,255,0.12);
+}
+
 .chip-list .fav-item,
 .chip-list .history-item{
   background:rgba(255,255,255,0.12);
@@ -272,8 +281,30 @@ body.night .app{
   border-radius:8px;
   cursor:pointer;
   font-size:11px;
-  border:1px solid rgba(255,255,255,0.08);
+  border:0;
+  color:var(--ink);
+  font-family:inherit;
   transition:background 0.2s;
+}
+
+.favorite-chip .fav-item{
+  background:transparent;
+  border-radius:0;
+}
+
+.remove-favorite{
+  padding:0 7px;
+  border:0;
+  background:transparent;
+  color:var(--ink-dim);
+  cursor:pointer;
+  font-size:15px;
+  line-height:1;
+}
+
+.remove-favorite:hover{
+  background:rgba(255,255,255,0.16);
+  color:var(--ink);
 }
 
 .chip-list .fav-item:hover,
